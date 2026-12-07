@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+/* Tokens do Brandbook wen v1.0 */
+@theme {
+  --color-forest: #0f3d2e;
+  --color-mint: #e3efea;
+  --color-sand: #f7f3ea;
+  --color-graphite: #23283a;
+  --color-stone: #6b7184;
+  --color-mist: #e4e6ee;
+  --color-food: #d81634;
+  --color-move: #2457f5;
+  --color-pay: #0e7c55; /* provisório: verde de produto do brandbook */
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background: var(--color-white, #fff);
+  color: var(--color-graphite);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-forest);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
