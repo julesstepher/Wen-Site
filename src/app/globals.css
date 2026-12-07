@@ -11,6 +11,7 @@
   --color-food: #d81634;
   --color-move: #2457f5;
   --color-pay: #0e7c55; /* provisório: verde de produto do brandbook */
+  --color-ink: #181b27; /* Grafite escurecido, fundo da versão escura (v2) */
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
@@ -46,4 +47,13 @@ body {
   outline: 2px solid var(--color-forest);
   outline-offset: 3px;
   border-radius: 6px;
+}
+
+@keyframes wen-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
 }

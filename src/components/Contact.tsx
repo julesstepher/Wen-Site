@@ -8,7 +8,7 @@ type Field = "name" | "email" | "topic" | "message";
 
 // TODO: ligar o envio (Supabase + e-mail @wencorporate.com) quando o endereço existir.
 // Até lá, o formulário só valida e avisa que o envio ainda não está ativo.
-export function Contact({ contact }: { contact: Content["contact"] }) {
+export function Contact({ contact, dark = false }: { contact: Content["contact"]; dark?: boolean }) {
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
   const [notice, setNotice] = useState(false);
   const f = contact.fields;
@@ -36,15 +36,15 @@ export function Contact({ contact }: { contact: Content["contact"] }) {
     ) : null;
 
   return (
-    <section id="contato" className="bg-sand">
+    <section id="contato" className={dark ? "bg-ink text-white" : "bg-sand"}>
       <div className="mx-auto grid max-w-[1200px] gap-12 px-6 py-24 lg:grid-cols-2 lg:gap-24 lg:px-0 lg:py-32">
         <Reveal>
-          <p className="eyebrow text-forest">{contact.eyebrow}</p>
+          <p className={`eyebrow ${dark ? "text-mint" : "text-forest"}`}>{contact.eyebrow}</p>
           <h2 className="mt-5 font-display text-4xl font-bold leading-[1.12] lg:text-5xl">{contact.title}</h2>
-          <p className="mt-6 max-w-[440px] text-lg leading-relaxed text-stone">{contact.text}</p>
+          <p className={`mt-6 max-w-[440px] text-lg leading-relaxed ${dark ? "text-white/65" : "text-stone"}`}>{contact.text}</p>
         </Reveal>
         <Reveal delay={0.1}>
-          <form noValidate onSubmit={onSubmit} className="space-y-5 rounded-[24px] bg-white p-8 lg:p-10">
+          <form noValidate onSubmit={onSubmit} className="space-y-5 rounded-[24px] bg-white p-8 text-graphite lg:p-10">
             <div className="grid gap-5 sm:grid-cols-2">
               <label className="block text-sm font-medium">
                 {f.name.label}
